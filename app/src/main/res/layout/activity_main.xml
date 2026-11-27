@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/splashRootLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F0FDF4">
+
+    <!-- Top Ambient Circle -->
+    <View
+        android:id="@+id/topAmbientCircle"
+        android:layout_width="220dp"
+        android:layout_height="220dp"
+        android:layout_marginTop="-72dp"
+        android:layout_marginEnd="-72dp"
+        android:alpha="0.55"
+        android:background="@drawable/bg_circle_light_green"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Bottom Ambient Circle -->
+    <View
+        android:id="@+id/bottomAmbientCircle"
+        android:layout_width="260dp"
+        android:layout_height="260dp"
+        android:layout_marginStart="-96dp"
+        android:layout_marginBottom="-96dp"
+        android:alpha="0.45"
+        android:background="@drawable/bg_circle_light_green"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <!-- Guideline -->
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/centerContentGuideline"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.44" />
+
+    <!-- Central Illustration Container -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/illustrationContainer"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toTopOf="@id/centerContentGuideline"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintWidth_max="320dp"
+        app:layout_constraintWidth_percent="0.72">
+
+        <!-- Outer Ring -->
+        <View
+            android:id="@+id/logoOuterRing"
+            android:layout_width="192dp"
+            android:layout_height="192dp"
+            android:alpha="0.7"
+            android:background="@drawable/bg_circle_light_green"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <!-- White Inner Disc -->
+        <View
+            android:id="@+id/logoInnerDisc"
+            android:layout_width="168dp"
+            android:layout_height="168dp"
+            android:background="@drawable/bg_circle_white"
+            app:layout_constraintBottom_toBottomOf="@id/logoOuterRing"
+            app:layout_constraintEnd_toEndOf="@id/logoOuterRing"
+            app:layout_constraintStart_toStartOf="@id/logoOuterRing"
+            app:layout_constraintTop_toTopOf="@id/logoOuterRing" />
+
+        <!-- Eco Illustration -->
+        <ImageView
+            android:id="@+id/ivEcoIllustration"
+            android:layout_width="132dp"
+            android:layout_height="132dp"
+            android:contentDescription="EcoSmart eco illustration"
+            android:scaleType="fitCenter"
+            app:layout_constraintBottom_toBottomOf="@id/logoInnerDisc"
+            app:layout_constraintEnd_toEndOf="@id/logoInnerDisc"
+            app:layout_constraintStart_toStartOf="@id/logoInnerDisc"
+            app:layout_constraintTop_toTopOf="@id/logoInnerDisc"
+            app:srcCompat="@drawable/applogo" />
+
+        <!-- AI Badge -->
+        <TextView
+            android:id="@+id/tvAiBadge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_ai_badge"
+            android:letterSpacing="0.08"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="4dp"
+            android:text="AI SMART WASTE"
+            android:textColor="#14532D"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/logoOuterRing" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- App Name -->
+    <TextView
+        android:id="@+id/tvAppName"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="24dp"
+        android:layout_marginTop="16dp"
+        android:fontFamily="sans-serif-black"
+        android:gravity="center"
+        android:letterSpacing="-0.02"
+        android:text="EcoSmart"
+        android:textColor="#14532D"
+        android:textSize="38sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/illustrationContainer"
+        app:layout_constraintWidth_max="420dp" />
+
+    <!-- Tagline -->
+    <TextView
+        android:id="@+id/tvTagline"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="32dp"
+        android:layout_marginTop="6dp"
+        android:fontFamily="sans-serif-medium"
+        android:gravity="center"
+        android:letterSpacing="0.02"
+        android:text="Smart Waste. Clean Future."
+        android:textColor="#16A34A"
+        android:textSize="16sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvAppName"
+        app:layout_constraintWidth_max="360dp" />
+
+    <!-- Progress Indicator -->
+    <ProgressBar
+        android:id="@+id/progressSplash"
+        style="?android:attr/progressBarStyleSmall"
+        android:layout_width="28dp"
+        android:layout_height="28dp"
+        android:layout_marginBottom="10dp"
+        android:indeterminate="true"
+        android:indeterminateTint="#16A34A"
+        app:layout_constraintBottom_toTopOf="@id/tvBottomCaption"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <!-- Bottom Caption -->
+    <TextView
+        android:id="@+id/tvBottomCaption"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="24dp"
+        android:layout_marginBottom="36dp"
+        android:fontFamily="sans-serif"
+        android:gravity="center"
+        android:letterSpacing="0.01"
+        android:text="Making Our Planet Cleaner"
+        android:textColor="#1F2937"
+        android:textSize="14sp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintWidth_max="360dp" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

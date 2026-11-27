@@ -1,0 +1,472 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/registerRootLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/ecosmart_background"
+    android:forceDarkAllowed="false">
+
+    <!-- Top Green Accent -->
+    <View
+        android:layout_width="180dp"
+        android:layout_height="180dp"
+        android:layout_marginTop="-65dp"
+        android:layout_marginEnd="-65dp"
+        android:background="@drawable/bg_circle_light_green"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"/>
+
+    <!-- Scrollable Registration Content -->
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/registerScrollView"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        android:clipToPadding="false"
+        android:paddingBottom="20dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingBottom="20dp">
+
+            <!-- Header -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/registerHeader"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="25dp"
+                android:paddingHorizontal="20dp"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintWidth_max="480dp">
+
+                <ImageView
+                    android:id="@+id/ivRegisterLogo"
+                    android:layout_width="46dp"
+                    android:layout_height="46dp"
+                    android:background="@drawable/applogo"
+                    android:contentDescription="@string/cd_ecosmart_logo"
+                    android:padding="9dp"
+                    app:tint="@color/ecosmart_primary_green"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent"/>
+
+                <TextView
+                    android:id="@+id/tvRegisterAppName"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:text="@string/app_brand_name"
+                    android:textColor="@color/ecosmart_dark_green"
+                    android:textSize="22sp"
+                    android:fontFamily="sans-serif-black"
+                    app:layout_constraintStart_toEndOf="@id/ivRegisterLogo"
+                    app:layout_constraintTop_toTopOf="@id/ivRegisterLogo"
+                    app:layout_constraintEnd_toEndOf="parent"/>
+
+                <TextView
+                    android:id="@+id/tvRegisterTagline"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:text="@string/app_tagline"
+                    android:textColor="@color/ecosmart_primary_green"
+                    android:textSize="12sp"
+                    android:fontFamily="sans-serif-medium"
+                    app:layout_constraintStart_toEndOf="@id/ivRegisterLogo"
+                    app:layout_constraintTop_toBottomOf="@id/tvRegisterAppName"
+                    app:layout_constraintEnd_toEndOf="parent"/>
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- Welcome Heading -->
+            <TextView
+                android:id="@+id/tvRegisterTitle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="27dp"
+                android:paddingHorizontal="20dp"
+                android:text="Create Your Account"
+                android:textColor="@color/ecosmart_dark_green"
+                android:textSize="26sp"
+                android:fontFamily="sans-serif-black"
+                app:layout_constraintTop_toBottomOf="@id/registerHeader"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintWidth_max="480dp"/>
+
+            <TextView
+                android:id="@+id/tvRegisterSubtitle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:paddingHorizontal="20dp"
+                android:text="Join EcoSmart and take a step towards a cleaner, greener future."
+                android:textColor="@color/ecosmart_secondary_text"
+                android:textSize="14sp"
+                android:lineSpacingExtra="2dp"
+                app:layout_constraintTop_toBottomOf="@id/tvRegisterTitle"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintWidth_max="480dp"/>
+
+            <!-- Registration Card -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardRegisterForm"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="20dp"
+                app:cardBackgroundColor="@color/ecosmart_white"
+                app:cardCornerRadius="24dp"
+                app:cardElevation="5dp"
+                app:strokeColor="@color/ecosmart_light_green"
+                app:strokeWidth="1dp"
+                app:layout_constraintTop_toBottomOf="@id/tvRegisterSubtitle"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintWidth_max="440dp">
+
+                <LinearLayout
+                    android:id="@+id/registerFormContent"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <!-- Section Heading -->
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Personal Information"
+                        android:textColor="@color/ecosmart_dark_green"
+                        android:textSize="17sp"
+                        android:fontFamily="sans-serif-black"
+                        android:layout_marginBottom="15dp"/>
+
+                    <!-- Full Name -->
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Full Name"
+                        android:textColor="@color/ecosmart_primary_text"
+                        android:textSize="13sp"
+                        android:fontFamily="sans-serif-medium"/>
+
+                    <EditText
+                        android:id="@+id/etFullName"
+                        android:layout_width="match_parent"
+                        android:layout_height="52dp"
+                        android:layout_marginTop="7dp"
+                        android:layout_marginBottom="15dp"
+                        android:background="@drawable/bg_input_field"
+                        android:hint="Enter your full name"
+                        android:inputType="textPersonName|textCapWords"
+                        android:paddingHorizontal="14dp"
+                        android:singleLine="true"
+                        android:textColor="@color/ecosmart_primary_text"
+                        android:textColorHint="@color/ecosmart_secondary_text"
+                        android:textSize="14sp"/>
+
+                    <!-- Mobile Number -->
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Mobile Number"
+                        android:textColor="@color/ecosmart_primary_text"
+                        android:textSize="13sp"
+                        android:fontFamily="sans-serif-medium"/>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="52dp"
+                        android:layout_marginTop="7dp"
+                        android:layout_marginBottom="15dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="65dp"
+                            android:layout_height="match_parent"
+                            android:background="@drawable/bg_country_code_box"
+                            android:gravity="center"
+                            android:text="+91"
+                            android:textColor="@color/ecosmart_dark_green"
+                            android:textSize="15sp"
+                            android:fontFamily="sans-serif-black"/>
+
+                        <EditText
+                            android:id="@+id/etMobileNumber"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:layout_marginStart="9dp"
+                            android:background="@drawable/bg_input_field"
+                            android:hint="Enter mobile number"
+                            android:inputType="phone"
+                            android:maxLength="10"
+                            android:paddingHorizontal="14dp"
+                            android:singleLine="true"
+                            android:textColor="@color/ecosmart_primary_text"
+                            android:textColorHint="@color/ecosmart_secondary_text"
+                            android:textSize="14sp"/>
+                    </LinearLayout>
+
+                    <!-- Email -->
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Email Address"
+                        android:textColor="@color/ecosmart_primary_text"
+                        android:textSize="13sp"
+                        android:fontFamily="sans-serif-medium"/>
+
+                    <EditText
+                        android:id="@+id/etEmail"
+                        android:layout_width="match_parent"
+                        android:layout_height="52dp"
+                        android:layout_marginTop="7dp"
+                        android:layout_marginBottom="15dp"
+                        android:background="@drawable/bg_input_field"
+                        android:hint="Enter your email address"
+                        android:inputType="textEmailAddress"
+                        android:paddingHorizontal="14dp"
+                        android:singleLine="true"
+                        android:textColor="@color/ecosmart_primary_text"
+                        android:textColorHint="@color/ecosmart_secondary_text"
+                        android:textSize="14sp"/>
+
+                    <!-- Password -->
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Password"
+                        android:textColor="@color/ecosmart_primary_text"
+                        android:textSize="13sp"
+                        android:fontFamily="sans-serif-medium"/>
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/tilRegisterPassword"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="7dp"
+                        android:layout_marginBottom="15dp"
+                        app:boxBackgroundMode="none"
+                        app:endIconMode="password_toggle"
+                        app:endIconTint="@color/ecosmart_secondary_text"
+                        app:hintEnabled="false">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etPassword"
+                            android:layout_width="match_parent"
+                            android:layout_height="52dp"
+                            android:background="@drawable/bg_input_field"
+                            android:hint="Create a password"
+                            android:inputType="textPassword"
+                            android:paddingHorizontal="14dp"
+                            android:paddingEnd="48dp"
+                            android:singleLine="true"
+                            android:textColor="@color/ecosmart_primary_text"
+                            android:textColorHint="@color/ecosmart_secondary_text"
+                            android:textSize="14sp"/>
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <!-- Confirm Password -->
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Confirm Password"
+                        android:textColor="@color/ecosmart_primary_text"
+                        android:textSize="13sp"
+                        android:fontFamily="sans-serif-medium"/>
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/tilConfirmPassword"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="7dp"
+                        android:layout_marginBottom="20dp"
+                        app:boxBackgroundMode="none"
+                        app:endIconMode="password_toggle"
+                        app:endIconTint="@color/ecosmart_secondary_text"
+                        app:hintEnabled="false">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etConfirmPassword"
+                            android:layout_width="match_parent"
+                            android:layout_height="52dp"
+                            android:background="@drawable/bg_input_field"
+                            android:hint="Re-enter your password"
+                            android:inputType="textPassword"
+                            android:paddingHorizontal="14dp"
+                            android:paddingEnd="48dp"
+                            android:singleLine="true"
+                            android:textColor="@color/ecosmart_primary_text"
+                            android:textColorHint="@color/ecosmart_secondary_text"
+                            android:textSize="14sp"/>
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <!-- Location Section -->
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Location Details"
+                        android:textColor="@color/ecosmart_dark_green"
+                        android:textSize="17sp"
+                        android:fontFamily="sans-serif-black"
+                        android:layout_marginBottom="15dp"/>
+
+                    <!-- State -->
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="State"
+                        android:textColor="@color/ecosmart_primary_text"
+                        android:textSize="13sp"
+                        android:fontFamily="sans-serif-medium"/>
+
+                    <EditText
+                        android:id="@+id/etState"
+                        android:layout_width="match_parent"
+                        android:layout_height="52dp"
+                        android:layout_marginTop="7dp"
+                        android:layout_marginBottom="15dp"
+                        android:background="@drawable/bg_input_field"
+                        android:hint="Enter your state"
+                        android:inputType="textCapWords"
+                        android:paddingHorizontal="14dp"
+                        android:singleLine="true"
+                        android:textColor="@color/ecosmart_primary_text"
+                        android:textColorHint="@color/ecosmart_secondary_text"
+                        android:textSize="14sp"/>
+
+                    <!-- City -->
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="City"
+                        android:textColor="@color/ecosmart_primary_text"
+                        android:textSize="13sp"
+                        android:fontFamily="sans-serif-medium"/>
+
+                    <EditText
+                        android:id="@+id/etCity"
+                        android:layout_width="match_parent"
+                        android:layout_height="52dp"
+                        android:layout_marginTop="7dp"
+                        android:layout_marginBottom="15dp"
+                        android:background="@drawable/bg_input_field"
+                        android:hint="Enter your city"
+                        android:inputType="textCapWords"
+                        android:paddingHorizontal="14dp"
+                        android:singleLine="true"
+                        android:textColor="@color/ecosmart_primary_text"
+                        android:textColorHint="@color/ecosmart_secondary_text"
+                        android:textSize="14sp"/>
+
+                    <!-- Address -->
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Address (Optional)"
+                        android:textColor="@color/ecosmart_primary_text"
+                        android:textSize="13sp"
+                        android:fontFamily="sans-serif-medium"/>
+
+                    <EditText
+                        android:id="@+id/etAddress"
+                        android:layout_width="match_parent"
+                        android:layout_height="90dp"
+                        android:layout_marginTop="7dp"
+                        android:layout_marginBottom="20dp"
+                        android:background="@drawable/bg_input_field"
+                        android:gravity="top|start"
+                        android:hint="Enter your address"
+                        android:inputType="textPostalAddress|textMultiLine|textCapSentences"
+                        android:padding="14dp"
+                        android:textColor="@color/ecosmart_primary_text"
+                        android:textColorHint="@color/ecosmart_secondary_text"
+                        android:textSize="14sp"/>
+
+                    <!-- Register Button -->
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnRegister"
+                        android:layout_width="match_parent"
+                        android:layout_height="55dp"
+                        android:background="@drawable/bg_login_button"
+                        android:fontFamily="sans-serif-black"
+                        android:text="Create Account"
+                        android:textAllCaps="false"
+                        android:textColor="@color/ecosmart_white"
+                        android:textSize="16sp"
+                        app:backgroundTint="@null"
+                        app:cornerRadius="14dp"
+                        app:elevation="2dp"/>
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Already Have Account -->
+            <LinearLayout
+                android:id="@+id/registerLoginSection"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:gravity="center"
+                android:orientation="horizontal"
+                app:layout_constraintTop_toBottomOf="@id/cardRegisterForm"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent">
+
+                <TextView
+                    android:id="@+id/tvAlreadyHaveAccount"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Already have an account?"
+                    android:textColor="@color/ecosmart_secondary_text"
+                    android:textSize="13sp"/>
+
+                <TextView
+                    android:id="@+id/tvLogin"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp"
+                    android:layout_marginStart="5dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:paddingHorizontal="5dp"
+                    android:text="Login"
+                    android:textColor="@color/ecosmart_primary_green"
+                    android:textSize="14sp"
+                    android:fontFamily="sans-serif-black"/>
+            </LinearLayout>
+
+            <!-- Bottom Caption -->
+            <TextView
+                android:id="@+id/tvRegisterBottomMessage"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="15dp"
+                android:paddingHorizontal="20dp"
+                android:gravity="center"
+                android:text="Together for a cleaner and greener tomorrow."
+                android:textColor="@color/ecosmart_dark_green"
+                android:textSize="12sp"
+                android:fontFamily="sans-serif-medium"
+                app:layout_constraintTop_toBottomOf="@id/registerLoginSection"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"/>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </androidx.core.widget.NestedScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

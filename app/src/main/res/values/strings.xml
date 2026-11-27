@@ -1,0 +1,21 @@
+<resources>
+    <string name="app_name">EcoSmart</string>
+
+
+    <string name="app_brand_name">EcoSmart</string>
+    <string name="app_tagline">Smart Waste. Clean Future.</string>
+    <string name="cd_ecosmart_logo">EcoSmart recycling and leaf logo</string>
+    <string name="welcome_back">Welcome Back!</string>
+    <string name="welcome_subtitle">Login to make your surroundings cleaner and greener.</string>
+    <string name="label_mobile_number">Mobile Number</string>
+    <string name="country_code_india">+91</string>
+    <string name="hint_mobile_number">Enter your mobile number</string>
+    <string name="label_password">Password</string>
+    <string name="hint_password">Enter your password</string>
+    <string name="forgot_password">Forgot Password?</string>
+    <string name="action_login">Login</string>
+    <string name="no_account_prompt">Don\u0027t have an account?</string>
+    <string name="create_new_account">Create New Account</string>
+    <string name="bottom_eco_message">Together for a Cleaner Tomorrow \u267B</string>
+
+</resources>

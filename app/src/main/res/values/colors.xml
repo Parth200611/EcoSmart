@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Primary Eco Colors -->
+    <color name="primary_green">#16A34A</color>
+    <color name="dark_green">#14532D</color>
+    <color name="light_green">#DCFCE7</color>
+    <color name="background_green">#F0FDF4</color>
+
+    <!-- Background Colors -->
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="surface_color">#FFFFFF</color>
+    <color name="card_background">#FFFFFF</color>
+
+    <!-- Text Colors -->
+    <color name="text_primary">#1F2937</color>
+    <color name="text_secondary">#64748B</color>
+    <color name="text_green">#14532D</color>
+    <color name="text_hint">#94A3B8</color>
+
+    <!-- Accent Colors -->
+    <color name="accent_green">#22C55E</color>
+    <color name="soft_green">#BBF7D0</color>
+    <color name="border_green">#BBF7D0</color>
+
+    <!-- Status Colors -->
+    <color name="success">#16A34A</color>
+    <color name="warning">#F59E0B</color>
+    <color name="error">#DC2626</color>
+    <color name="info">#2563EB</color>
+    <color name="ecosmart_primary_green">#16A34A</color>
+    <color name="ecosmart_dark_green">#14532D</color>
+    <color name="ecosmart_light_green">#DCFCE7</color>
+    <color name="ecosmart_background">#F0FDF4</color>
+    <color name="ecosmart_white">#FFFFFF</color>
+    <color name="ecosmart_primary_text">#1F2937</color>
+    <color name="ecosmart_secondary_text">#64748B</color>
+    <color name="ecosmart_border">#BBF7D0</color>
+</resources>

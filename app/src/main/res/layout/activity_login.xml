@@ -1,0 +1,324 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/loginRootLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/ecosmart_background"
+    android:forceDarkAllowed="false">
+
+    <!-- Top-right subtle geometric eco accent -->
+    <View
+        android:id="@+id/viewTopAccent"
+        android:layout_width="180dp"
+        android:layout_height="180dp"
+        android:layout_marginTop="-64dp"
+        android:layout_marginEnd="-64dp"
+        android:background="@drawable/bg_circle_light_green"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- A. Top Header -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/headerContainer"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="28dp"
+        android:paddingHorizontal="20dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintWidth_max="480dp">
+
+        <ImageView
+            android:id="@+id/ivHeaderLogoBadge"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="@drawable/applogo"
+            android:contentDescription="@string/cd_ecosmart_logo"
+            android:padding="9dp"
+            app:layout_constraintBottom_toBottomOf="@id/tvHeaderTagline"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@id/tvHeaderAppName"
+            app:tint="@color/ecosmart_primary_green" />
+
+        <TextView
+            android:id="@+id/tvHeaderAppName"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:fontFamily="sans-serif-black"
+            android:letterSpacing="-0.01"
+            android:text="@string/app_brand_name"
+            android:textColor="@color/ecosmart_dark_green"
+            android:textSize="22sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/ivHeaderLogoBadge"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/tvHeaderTagline"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_marginTop="2dp"
+            android:fontFamily="sans-serif-medium"
+            android:text="@string/app_tagline"
+            android:textColor="@color/ecosmart_primary_green"
+            android:textSize="12sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/ivHeaderLogoBadge"
+            app:layout_constraintTop_toBottomOf="@id/tvHeaderAppName" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+    <TextView
+        android:id="@+id/tvWelcomeTitle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:fontFamily="sans-serif-black"
+        android:paddingLeft="12dp"
+        android:text="@string/welcome_back"
+        android:textColor="@color/ecosmart_dark_green"
+        android:textSize="26sp"
+        app:layout_constraintEnd_toEndOf="@id/headerContainer"
+        app:layout_constraintStart_toStartOf="@id/headerContainer"
+        app:layout_constraintTop_toBottomOf="@id/headerContainer" />
+
+    <TextView
+        android:id="@+id/tvWelcomeSubtitle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:fontFamily="sans-serif"
+        android:paddingLeft="12dp"
+        android:lineSpacingExtra="2dp"
+        android:text="@string/welcome_subtitle"
+        android:textColor="@color/ecosmart_secondary_text"
+        android:textSize="14sp"
+        app:layout_constraintEnd_toEndOf="@id/headerContainer"
+        app:layout_constraintStart_toStartOf="@id/headerContainer"
+        app:layout_constraintTop_toBottomOf="@id/tvWelcomeTitle" />
+
+    <!-- C. Login Card -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cardLoginForm"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        app:cardBackgroundColor="@color/ecosmart_white"
+        app:cardCornerRadius="24dp"
+        app:cardElevation="6dp"
+        app:layout_constraintEnd_toEndOf="@id/headerContainer"
+        app:layout_constraintStart_toStartOf="@id/headerContainer"
+        app:layout_constraintTop_toBottomOf="@id/tvWelcomeSubtitle"
+        app:strokeColor="@color/ecosmart_light_green"
+        app:strokeWidth="1dp">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/loginCardContent"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="20dp">
+
+            <!-- Mobile Number Label -->
+            <TextView
+                android:id="@+id/tvMobileLabel"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
+                android:text="@string/label_mobile_number"
+                android:textColor="@color/ecosmart_primary_text"
+                android:textSize="13sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <!-- Country Code Prefix (+91) -->
+            <TextView
+                android:id="@+id/tvCountryCodePrefix"
+                android:layout_width="wrap_content"
+                android:layout_height="52dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_country_code_box"
+                android:fontFamily="sans-serif-black"
+                android:gravity="center"
+                android:paddingHorizontal="14dp"
+                android:text="@string/country_code_india"
+                android:textColor="@color/ecosmart_dark_green"
+                android:textSize="15sp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tvMobileLabel" />
+
+            <!-- Mobile Number Input Field -->
+            <EditText
+                android:id="@+id/etMobileNumber"
+                android:layout_width="0dp"
+                android:layout_height="52dp"
+                android:layout_marginStart="10dp"
+                android:autofillHints="phone"
+                android:background="@drawable/bg_input_field"
+                android:drawableStart="@drawable/baseline_local_phone_24"
+                android:drawablePadding="10dp"
+                android:fontFamily="sans-serif"
+                android:hint="@string/hint_mobile_number"
+                android:inputType="number"
+                android:maxLength="10"
+                android:paddingHorizontal="14dp"
+                android:singleLine="true"
+                android:textColor="@color/ecosmart_primary_text"
+                android:textColorHint="@color/ecosmart_secondary_text"
+                android:textSize="15sp"
+                app:layout_constraintBottom_toBottomOf="@id/tvCountryCodePrefix"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/tvCountryCodePrefix"
+                app:layout_constraintTop_toTopOf="@id/tvCountryCodePrefix" />
+
+            <!-- Password Label -->
+            <TextView
+                android:id="@+id/tvPasswordLabel"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:fontFamily="sans-serif-medium"
+                android:text="@string/label_password"
+                android:textColor="@color/ecosmart_primary_text"
+                android:textSize="13sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tvCountryCodePrefix" />
+
+            <!-- Password Input Field with Password Visibility Toggle -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tilPassword"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                app:boxBackgroundMode="none"
+                app:endIconDrawable="@drawable/ic_pass"
+                app:endIconMode="password_toggle"
+                app:endIconTint="@color/ecosmart_secondary_text"
+                app:hintEnabled="false"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tvPasswordLabel">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etPassword"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:autofillHints="password"
+                    android:background="@drawable/bg_input_field"
+                    android:drawableStart="@drawable/ic_lock_password"
+                    android:drawablePadding="10dp"
+                    android:fontFamily="sans-serif"
+                    android:hint="@string/hint_password"
+                    android:inputType="textPassword"
+                    android:paddingHorizontal="14dp"
+                    android:paddingEnd="48dp"
+                    android:singleLine="true"
+                    android:textColor="@color/ecosmart_primary_text"
+                    android:textColorHint="@color/ecosmart_secondary_text"
+                    android:textSize="15sp" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Forgot Password? -->
+            <TextView
+                android:id="@+id/tvForgotPassword"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:focusable="true"
+                android:fontFamily="sans-serif-medium"
+                android:minHeight="40dp"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="4dp"
+                android:text="@string/forgot_password"
+                android:textColor="@color/ecosmart_primary_green"
+                android:textSize="13sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tilPassword" />
+
+            <!-- D. Login Button -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnLogin"
+                android:layout_width="0dp"
+                android:layout_height="54dp"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_login_button"
+                android:fontFamily="sans-serif-black"
+                android:letterSpacing="0.02"
+                android:text="@string/action_login"
+                android:textAllCaps="false"
+                android:textColor="@color/ecosmart_white"
+                android:textSize="16sp"
+                app:backgroundTint="@null"
+                app:cornerRadius="14dp"
+                app:elevation="2dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tvForgotPassword" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- E. Registration Section -->
+    <TextView
+        android:id="@+id/tvNoAccountPrompt"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:fontFamily="sans-serif"
+        android:text="@string/no_account_prompt"
+        android:textColor="@color/ecosmart_secondary_text"
+        android:textSize="14sp"
+        app:layout_constraintEnd_toStartOf="@id/tvCreateAccount"
+        app:layout_constraintHorizontal_chainStyle="packed"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/cardLoginForm" />
+
+    <TextView
+        android:id="@+id/tvCreateAccount"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="6dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:clickable="true"
+        android:focusable="true"
+        android:fontFamily="sans-serif-black"
+        android:minHeight="40dp"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="4dp"
+        android:text="@string/create_new_account"
+        android:textColor="@color/ecosmart_primary_green"
+        android:textSize="14sp"
+        app:layout_constraintBottom_toBottomOf="@id/tvNoAccountPrompt"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/tvNoAccountPrompt"
+        app:layout_constraintTop_toTopOf="@id/tvNoAccountPrompt" />
+
+    <!-- F. Bottom Section -->
+    <TextView
+        android:id="@+id/tvBottomEcoMessage"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="24dp"
+        android:layout_marginBottom="24dp"
+        android:fontFamily="sans-serif-medium"
+        android:gravity="center"
+        android:text="@string/bottom_eco_message"
+        android:textColor="@color/ecosmart_dark_green"
+        android:textSize="13sp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintWidth_max="360dp" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

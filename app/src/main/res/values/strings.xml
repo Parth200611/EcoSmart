@@ -17,5 +17,7 @@
     <string name="no_account_prompt">Don\u0027t have an account?</string>
     <string name="create_new_account">Create New Account</string>
     <string name="bottom_eco_message">Together for a Cleaner Tomorrow \u267B</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
 
 </resources>

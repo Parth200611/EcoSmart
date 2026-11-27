@@ -1,10 +1,45 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/ecosmart_background"
+    android:fitsSystemWindows="true"
+    android:forceDarkAllowed="false"
     tools:context=".User.UserDashboardActivity">
+
+    <!-- User Fragment Container -->
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/userFragmentContainer"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@color/ecosmart_background"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/bottomNavigation"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+         />
+
+    <!-- Premium Bottom Navigation -->
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottomNavigation"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_service_bottom_nav"
+        android:elevation="12dp"
+        android:paddingTop="5dp"
+        android:paddingBottom="5dp"
+        app:itemIconSize="24dp"
+        app:itemIconTint="@color/dark_green"
+        app:itemTextColor="@color/text_green"
+        app:itemRippleColor="@color/light_green"
+        app:labelVisibilityMode="labeled"
+        app:menu="@menu/menu_bott"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

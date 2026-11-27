@@ -19,8 +19,12 @@ import com.android.volley.DefaultRetryPolicy;
 import com.android.volley.Request;
 import com.android.volley.toolbox.StringRequest;
 import com.android.volley.toolbox.Volley;
+
 import com.example.ecosmart.Comman.URLS;
 import com.example.ecosmart.R;
+import com.example.ecosmart.Service.ServiceLoginActivity;
+import com.example.ecosmart.Admin.AdminDashboardActivity;
+
 import com.google.android.material.textfield.TextInputLayout;
 
 import org.json.JSONObject;
@@ -32,10 +36,14 @@ public class LoginActivity extends AppCompatActivity {
 
     private static final String TAG = "EcoSmartLogin";
 
-    private static final String LOGIN_URL =
-            URLS.Login_user;
+    private static final String LOGIN_URL = URLS.Login_user;
 
     private static final String PREF_NAME = "EcoSmartPrefs";
+
+    // Special login credentials
+    private static final String SPECIAL_MOBILE = "1234567890";
+    private static final String SERVICE_PASSWORD = "Service@123";
+    private static final String ADMIN_PASSWORD = "admin@123";
 
     // Header
     TextView tvHeaderAppName, tvHeaderTagline;
@@ -58,6 +66,7 @@ public class LoginActivity extends AppCompatActivity {
 
     // Bottom
     TextView tvBottomEcoMessage;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -82,83 +91,111 @@ public class LoginActivity extends AppCompatActivity {
 
         // Check existing login session
         if (isUserLoggedIn()) {
-            openDashboard();
+            openSavedRoleScreen();
             return;
         }
 
         initializeClicks();
     }
 
+
+    // Initialize XML views
     private void initializeViews() {
 
-        // Header
         tvHeaderAppName = findViewById(R.id.tvHeaderAppName);
         tvHeaderTagline = findViewById(R.id.tvHeaderTagline);
 
-        // Welcome
         tvWelcomeTitle = findViewById(R.id.tvWelcomeTitle);
         tvWelcomeSubtitle = findViewById(R.id.tvWelcomeSubtitle);
 
-        // Mobile
         tvMobileLabel = findViewById(R.id.tvMobileLabel);
         tvCountryCodePrefix = findViewById(R.id.tvCountryCodePrefix);
         etMobileNumber = findViewById(R.id.etMobileNumber);
 
-        // Password
         tvPasswordLabel = findViewById(R.id.tvPasswordLabel);
         tilPassword = findViewById(R.id.tilPassword);
         etPassword = findViewById(R.id.etPassword);
 
-        // Buttons
         tvForgotPassword = findViewById(R.id.tvForgotPassword);
         btnLogin = findViewById(R.id.btnLogin);
+
         tvNoAccountPrompt = findViewById(R.id.tvNoAccountPrompt);
         tvCreateAccount = findViewById(R.id.tvCreateAccount);
 
-        // Bottom
         tvBottomEcoMessage = findViewById(R.id.tvBottomEcoMessage);
     }
 
+
+    // Click listeners
     private void initializeClicks() {
 
-        // Login button
         btnLogin.setOnClickListener(v -> validateLogin());
 
         // Register page
         tvCreateAccount.setOnClickListener(v -> {
+
             Intent intent = new Intent(
                     LoginActivity.this,
                     RegisterActivity.class
             );
+
             startActivity(intent);
         });
 
         // Forgot password page
         tvForgotPassword.setOnClickListener(v -> {
+
             Intent intent = new Intent(
                     LoginActivity.this,
                     ForgotPasswordActivity.class
             );
+
             startActivity(intent);
         });
     }
 
-    // Check whether user has already logged in
+
+    // Check whether a session exists
     private boolean isUserLoggedIn() {
 
         SharedPreferences preferences =
                 getSharedPreferences(PREF_NAME, MODE_PRIVATE);
 
-        boolean loggedIn =
-                preferences.getBoolean("isLoggedIn", false);
-
-        String role =
-                preferences.getString("userRole", "");
-
-        return loggedIn && role.equals("USER");
+        return preferences.getBoolean("isLoggedIn", false);
     }
 
-    // Validate mobile number and password
+
+    // Navigate according to saved role
+    private void openSavedRoleScreen() {
+
+        SharedPreferences preferences =
+                getSharedPreferences(PREF_NAME, MODE_PRIVATE);
+
+        String role = preferences.getString("userRole", "");
+
+        switch (role) {
+
+            case "USER":
+                openDashboard();
+                break;
+
+            case "SERVICE":
+                openServiceLoginPage();
+                break;
+
+            case "ADMIN":
+                openAdminDashboard();
+                break;
+
+            default:
+                preferences.edit().clear().apply();
+                initializeClicks();
+                break;
+        }
+    }
+
+
+    // Validate login
     private void validateLogin() {
 
         String mobile = etMobileNumber.getText()
@@ -185,10 +222,62 @@ public class LoginActivity extends AppCompatActivity {
             return;
         }
 
+
+        // SERVICE LOGIN
+        if (mobile.equals(SPECIAL_MOBILE) &&
+                password.equals(SERVICE_PASSWORD)) {
+
+            saveSpecialLogin("SERVICE");
+
+            Toast.makeText(
+                    this,
+                    "Service login successful",
+                    Toast.LENGTH_SHORT
+            ).show();
+
+            openServiceLoginPage();
+            return;
+        }
+
+
+        // ADMIN LOGIN
+        if (mobile.equals(SPECIAL_MOBILE) &&
+                password.equals(ADMIN_PASSWORD)) {
+
+            saveSpecialLogin("ADMIN");
+
+            Toast.makeText(
+                    this,
+                    "Admin login successful",
+                    Toast.LENGTH_SHORT
+            ).show();
+
+            openAdminDashboard();
+            return;
+        }
+
+
+        // NORMAL USER LOGIN THROUGH PHP API
         loginUser(mobile, password);
     }
 
-    // Connect with PHP login API
+
+    // Save SERVICE or ADMIN session
+    private void saveSpecialLogin(String role) {
+
+        SharedPreferences preferences =
+                getSharedPreferences(PREF_NAME, MODE_PRIVATE);
+
+        preferences.edit()
+                .clear()
+                .putBoolean("isLoggedIn", true)
+                .putString("userRole", role)
+                .putString("mobile", SPECIAL_MOBILE)
+                .apply();
+    }
+
+
+    // PHP API login for normal users
     private void loginUser(String mobile, String password) {
 
         btnLogin.setEnabled(false);
@@ -221,7 +310,6 @@ public class LoginActivity extends AppCompatActivity {
                             JSONObject user =
                                     jsonObject.getJSONObject("user");
 
-                            // Get all user details
                             int userId = user.optInt("id");
 
                             String fullName =
@@ -261,7 +349,7 @@ public class LoginActivity extends AppCompatActivity {
                             String updatedAt =
                                     user.optString("updated_at", "");
 
-                            // Save complete user session
+                            // Save USER session
                             saveUserSession(
                                     userId,
                                     fullName,
@@ -283,7 +371,6 @@ public class LoginActivity extends AppCompatActivity {
                                     Toast.LENGTH_SHORT
                             ).show();
 
-                            // Open dashboard
                             openDashboard();
 
                         } else {
@@ -316,10 +403,11 @@ public class LoginActivity extends AppCompatActivity {
 
                     Toast.makeText(
                             LoginActivity.this,
-                            "Unable to connect to server. Check your internet or API URL.",
+                            "Unable to connect to server. Check your API URL.",
                             Toast.LENGTH_LONG
                     ).show();
                 }
+
         ) {
 
             @Override
@@ -343,7 +431,8 @@ public class LoginActivity extends AppCompatActivity {
         Volley.newRequestQueue(this).add(request);
     }
 
-    // Save user details in SharedPreferences
+
+    // Save normal USER session
     private void saveUserSession(
             int userId,
             String fullName,
@@ -362,8 +451,9 @@ public class LoginActivity extends AppCompatActivity {
         SharedPreferences preferences =
                 getSharedPreferences(PREF_NAME, MODE_PRIVATE);
 
-        SharedPreferences.Editor editor =
-                preferences.edit();
+        SharedPreferences.Editor editor = preferences.edit();
+
+        editor.clear();
 
         editor.putBoolean("isLoggedIn", true);
 
@@ -372,7 +462,6 @@ public class LoginActivity extends AppCompatActivity {
         editor.putString("full_name", fullName);
         editor.putString("mobile", mobile);
         editor.putString("email", email);
-
         editor.putString("profile_photo", profilePhoto);
 
         editor.putString("state", state);
@@ -393,12 +482,49 @@ public class LoginActivity extends AppCompatActivity {
         editor.apply();
     }
 
-    // Open user dashboard and clear login screen from back stack
+
+    // Open USER dashboard
     private void openDashboard() {
 
         Intent intent = new Intent(
                 LoginActivity.this,
                 UserDashboardActivity.class
+        );
+
+        intent.setFlags(
+                Intent.FLAG_ACTIVITY_NEW_TASK |
+                        Intent.FLAG_ACTIVITY_CLEAR_TASK
+        );
+
+        startActivity(intent);
+        finish();
+    }
+
+
+    // Open SERVICE page
+    private void openServiceLoginPage() {
+
+        Intent intent = new Intent(
+                LoginActivity.this,
+                ServiceLoginActivity.class
+        );
+
+        intent.setFlags(
+                Intent.FLAG_ACTIVITY_NEW_TASK |
+                        Intent.FLAG_ACTIVITY_CLEAR_TASK
+        );
+
+        startActivity(intent);
+        finish();
+    }
+
+
+    // Open ADMIN dashboard
+    private void openAdminDashboard() {
+
+        Intent intent = new Intent(
+                LoginActivity.this,
+                AdminDashboardActivity.class
         );
 
         intent.setFlags(

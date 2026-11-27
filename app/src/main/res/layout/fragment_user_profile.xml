@@ -1,14 +1,538 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.core.widget.NestedScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nestedScrollProfile"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/ecosmart_background"
+    android:clipToPadding="false"
+    android:fillViewport="true"
+    android:forceDarkAllowed="false"
+    android:paddingBottom="28dp"
     tools:context=".User.ProfileFargment.UserProfileFragment">
 
-    <!-- TODO: Update blank fragment layout -->
-    <TextView
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/profileRootConstraint"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:text="@string/hello_blank_fragment" />
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="20dp"
+        android:paddingTop="20dp">
 
-</FrameLayout>
+        <!-- Screen Header -->
+        <TextView
+            android:id="@+id/tvScreenTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:fontFamily="sans-serif-black"
+            android:letterSpacing="-0.01"
+            android:text="My Profile"
+            android:textColor="@color/ecosmart_dark_green"
+            android:textSize="26sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/tvScreenSubtitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:fontFamily="sans-serif"
+            android:text="Manage your personal information and smart waste profile"
+            android:textColor="@color/ecosmart_secondary_text"
+            android:textSize="14sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvScreenTitle" />
+
+        <!-- Hero Profile Card -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardHeroProfile"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            app:cardBackgroundColor="@color/ecosmart_white"
+            app:cardCornerRadius="24dp"
+            app:cardElevation="4dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvScreenSubtitle"
+            app:strokeColor="@color/ecosmart_border"
+            app:strokeWidth="1dp">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/heroCardContent"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingBottom="20dp">
+
+                <!-- Soft Eco Banner Strip -->
+                <View
+                    android:id="@+id/viewProfileBanner"
+                    android:layout_width="0dp"
+                    android:layout_height="76dp"
+                    android:background="@color/ecosmart_light_green"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <!-- Profile Avatar Frame -->
+                <FrameLayout
+                    android:id="@+id/flAvatarFrame"
+                    android:layout_width="108dp"
+                    android:layout_height="108dp"
+                    android:layout_marginTop="24dp"
+                    android:padding="4dp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent">
+
+                    <de.hdodenhof.circleimageview.CircleImageView
+                        android:id="@+id/ivUserProfile"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+
+                        android:contentDescription="User Profile Photo"
+                        android:scaleType="centerCrop"
+                        android:src="@drawable/applogo" />
+
+                </FrameLayout>
+
+                <!-- Quick Avatar Edit Badge -->
+                <ImageView
+                    android:id="@+id/ivAvatarEditBadge"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:background="@drawable/bg_profile_status"
+                    android:contentDescription="Change profile photo"
+                    android:padding="7dp"
+                    app:layout_constraintBottom_toBottomOf="@id/flAvatarFrame"
+                    app:layout_constraintEnd_toEndOf="@id/flAvatarFrame"
+                    app:srcCompat="@drawable/ic_edit"
+                    app:tint="@color/ecosmart_dark_green" />
+
+                <!-- User Name -->
+                <TextView
+                    android:id="@+id/tvProfileName"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="20dp"
+                    android:layout_marginTop="12dp"
+                    android:fontFamily="sans-serif-black"
+                    android:gravity="center"
+                    android:text="User Name"
+                    android:textColor="@color/ecosmart_primary_text"
+                    android:textSize="21sp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/flAvatarFrame" />
+
+                <!-- Role & Account Status Row -->
+                <TextView
+                    android:id="@+id/tvProfileRole"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="EcoSmart Citizen"
+                    android:textColor="@color/ecosmart_primary_green"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/tvProfileName" />
+
+                <TextView
+                    android:id="@+id/tvAccountStatus"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/bg_profile_status"
+                    android:fontFamily="sans-serif-medium"
+                    android:paddingHorizontal="14dp"
+                    android:paddingVertical="5dp"
+                    android:text="● Active Account"
+                    android:textColor="@color/ecosmart_dark_green"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/tvProfileRole" />
+
+                <!-- Divider Above Eco Impact Strip -->
+                <View
+                    android:id="@+id/dividerImpactTop"
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_marginHorizontal="18dp"
+                    android:layout_marginTop="16dp"
+                    android:background="@color/ecosmart_background"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/tvAccountStatus" />
+
+                <!-- Quick Impact Summary Strip -->
+                <TextView
+                    android:id="@+id/tvStatPickupsValue"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:fontFamily="sans-serif-black"
+                    android:gravity="center"
+                    android:text="24"
+                    android:textColor="@color/ecosmart_dark_green"
+                    android:textSize="17sp"
+                    app:layout_constraintEnd_toStartOf="@id/tvStatRecycledValue"
+                    app:layout_constraintHorizontal_chainStyle="spread"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/dividerImpactTop" />
+
+                <TextView
+                    android:id="@+id/tvStatPickupsLabel"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:fontFamily="sans-serif"
+                    android:gravity="center"
+                    android:text="Pickups"
+                    android:textColor="@color/ecosmart_secondary_text"
+                    android:textSize="12sp"
+                    app:layout_constraintEnd_toEndOf="@id/tvStatPickupsValue"
+                    app:layout_constraintStart_toStartOf="@id/tvStatPickupsValue"
+                    app:layout_constraintTop_toBottomOf="@id/tvStatPickupsValue" />
+
+                <TextView
+                    android:id="@+id/tvStatRecycledValue"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:fontFamily="sans-serif-black"
+                    android:gravity="center"
+                    android:text="68 kg"
+                    android:textColor="@color/ecosmart_dark_green"
+                    android:textSize="17sp"
+                    app:layout_constraintEnd_toStartOf="@id/tvStatPointsValue"
+                    app:layout_constraintStart_toEndOf="@id/tvStatPickupsValue"
+                    app:layout_constraintTop_toBottomOf="@id/dividerImpactTop" />
+
+                <TextView
+                    android:id="@+id/tvStatRecycledLabel"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:fontFamily="sans-serif"
+                    android:gravity="center"
+                    android:text="Recycled"
+                    android:textColor="@color/ecosmart_secondary_text"
+                    android:textSize="12sp"
+                    app:layout_constraintEnd_toEndOf="@id/tvStatRecycledValue"
+                    app:layout_constraintStart_toStartOf="@id/tvStatRecycledValue"
+                    app:layout_constraintTop_toBottomOf="@id/tvStatRecycledValue" />
+
+                <TextView
+                    android:id="@+id/tvStatPointsValue"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:fontFamily="sans-serif-black"
+                    android:gravity="center"
+                    android:text="420"
+                    android:textColor="@color/ecosmart_primary_green"
+                    android:textSize="17sp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@id/tvStatRecycledValue"
+                    app:layout_constraintTop_toBottomOf="@id/dividerImpactTop" />
+
+                <TextView
+                    android:id="@+id/tvStatPointsLabel"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:fontFamily="sans-serif"
+                    android:gravity="center"
+                    android:text="Eco Points"
+                    android:textColor="@color/ecosmart_secondary_text"
+                    android:textSize="12sp"
+                    app:layout_constraintEnd_toEndOf="@id/tvStatPointsValue"
+                    app:layout_constraintStart_toStartOf="@id/tvStatPointsValue"
+                    app:layout_constraintTop_toBottomOf="@id/tvStatPointsValue" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Section Title -->
+        <TextView
+            android:id="@+id/tvPersonalInfoHeader"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:fontFamily="sans-serif-black"
+            android:text="Personal Information"
+            android:textColor="@color/ecosmart_dark_green"
+            android:textSize="18sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/cardHeroProfile" />
+
+        <!-- Personal Details Card -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardPersonalDetails"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            app:cardBackgroundColor="@color/ecosmart_white"
+            app:cardCornerRadius="22dp"
+            app:cardElevation="3dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvPersonalInfoHeader"
+            app:strokeColor="@color/ecosmart_border"
+            app:strokeWidth="1dp">
+
+            <LinearLayout
+                android:id="@+id/llPersonalDetailsContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingHorizontal="18dp"
+                android:paddingVertical="16dp">
+
+                <!-- Full Name -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Full Name"
+                    android:textColor="@color/ecosmart_secondary_text"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/tvFullName"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="User Name"
+                    android:textColor="@color/ecosmart_primary_text"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginVertical="13dp"
+                    android:background="@color/ecosmart_background" />
+
+                <!-- Mobile -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Mobile Number"
+                    android:textColor="@color/ecosmart_secondary_text"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/tvMobile"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="+91 9876543210"
+                    android:textColor="@color/ecosmart_primary_text"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginVertical="13dp"
+                    android:background="@color/ecosmart_background" />
+
+                <!-- Email -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Email Address"
+                    android:textColor="@color/ecosmart_secondary_text"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/tvEmail"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="user@gmail.com"
+                    android:textColor="@color/ecosmart_primary_text"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginVertical="13dp"
+                    android:background="@color/ecosmart_background" />
+
+                <!-- State -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="State"
+                    android:textColor="@color/ecosmart_secondary_text"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/tvState"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="Maharashtra"
+                    android:textColor="@color/ecosmart_primary_text"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginVertical="13dp"
+                    android:background="@color/ecosmart_background" />
+
+                <!-- City -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="City"
+                    android:textColor="@color/ecosmart_secondary_text"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/tvCity"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="Amravati"
+                    android:textColor="@color/ecosmart_primary_text"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginVertical="13dp"
+                    android:background="@color/ecosmart_background" />
+
+                <!-- Address -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Full Address"
+                    android:textColor="@color/ecosmart_secondary_text"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/tvAddress"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:fontFamily="sans-serif-medium"
+                    android:lineSpacingExtra="2dp"
+                    android:text="Your complete address"
+                    android:textColor="@color/ecosmart_primary_text"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginVertical="13dp"
+                    android:background="@color/ecosmart_background" />
+
+                <!-- Member Since -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Member Since"
+                    android:textColor="@color/ecosmart_secondary_text"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/tvMemberSince"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="November 2026"
+                    android:textColor="@color/ecosmart_primary_text"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+            </LinearLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Update Profile Button -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnUpdateProfile"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_marginTop="22dp"
+            android:fontFamily="sans-serif-bold"
+            android:text="Update Profile"
+            android:textAllCaps="false"
+            android:textColor="@color/ecosmart_white"
+            android:textSize="16sp"
+            app:backgroundTint="@color/ecosmart_primary_green"
+            app:cornerRadius="15dp"
+            app:icon="@drawable/ic_edit"
+            app:iconGravity="textStart"
+            app:iconPadding="10dp"
+            app:iconTint="@color/ecosmart_white"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/cardPersonalDetails" />
+
+        <!-- Logout Button -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnLogout"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_marginTop="12dp"
+            android:fontFamily="sans-serif-bold"
+            android:text="Logout"
+            android:textAllCaps="false"
+            android:textColor="#DC2626"
+            android:textSize="16sp"
+            app:backgroundTint="@color/ecosmart_white"
+            app:cornerRadius="15dp"
+            app:icon="@drawable/baseline_logout_24"
+            app:iconGravity="textStart"
+            app:iconPadding="10dp"
+            app:iconTint="#DC2626"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/btnUpdateProfile"
+            app:strokeColor="#FECACA"
+            app:strokeWidth="1.2dp" />
+
+        <!-- Footer -->
+        <TextView
+            android:id="@+id/tvProfileFooter"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:fontFamily="sans-serif-medium"
+            android:gravity="center"
+            android:text="EcoSmart • Smart Waste. Clean Future."
+            android:textColor="@color/ecosmart_secondary_text"
+            android:textSize="12sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/btnLogout" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.core.widget.NestedScrollView>

@@ -5,4 +5,7 @@ public class URLS {
     public static final String register_User="http://10.185.72.3:80/EcoSmartApi/"+"register_User.php";
     public static final String Login_user="http://10.185.72.3:80/EcoSmartApi/"+"Login_user.php";
     public static final String reset_pass="http://10.185.72.3:80/EcoSmartApi/"+"reset_pass.php";
+    public static final String get_user_data="http://10.185.72.3:80/EcoSmartApi/"+"get_user_data.php";
+    public static final String add_image="http://10.185.72.3:80/EcoSmartApi/"+"add_image.php";
+    public static final String update_user="http://10.185.72.3:80/EcoSmartApi/"+"update_user.php";
 }

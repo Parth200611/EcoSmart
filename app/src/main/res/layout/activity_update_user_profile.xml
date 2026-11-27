@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/ecosmart_background"
+    android:fillViewport="true"
+    android:clipToPadding="false"
+    android:forceDarkAllowed="false"
+    android:padding="20dp"
+    tools:context=".User.ProfileFargment.UpdateUserProfileActivity">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Back Button -->
+        <ImageView
+            android:id="@+id/back"
+            android:layout_width="42dp"
+            android:layout_height="42dp"
+            android:background="@drawable/applogo"
+            android:clickable="true"
+            android:contentDescription="Back"
+            android:focusable="true"
+            android:padding="10dp"
+            app:srcCompat="@drawable/ic_arrow_back"
+            app:tint="@color/ecosmart_dark_green" />
+
+        <!-- Page Title -->
+        <TextView
+            android:id="@+id/tvUpdateHeaderTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:fontFamily="sans-serif-black"
+            android:text="Update Profile"
+            android:textColor="@color/ecosmart_dark_green"
+            android:textSize="26sp" />
+
+        <!-- Page Subtitle -->
+        <TextView
+            android:id="@+id/tvUpdateHeaderSubtitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:fontFamily="sans-serif"
+            android:text="Edit your personal details below to keep your account up to date."
+            android:textColor="@color/ecosmart_secondary_text"
+            android:textSize="14sp" />
+
+        <!-- Form Card -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardUpdateForm"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="22dp"
+            android:layout_marginBottom="20dp"
+            app:cardBackgroundColor="@color/ecosmart_white"
+            app:cardCornerRadius="22dp"
+            app:cardElevation="3dp"
+            app:strokeColor="@color/ecosmart_border"
+            app:strokeWidth="1dp">
+
+            <LinearLayout
+                android:id="@+id/llUpdateFieldsContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <!-- Full Name -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="Full Name"
+                    android:textColor="@color/ecosmart_primary_text"
+                    android:textSize="13sp" />
+
+                <EditText
+                    android:id="@+id/etFullName"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:layout_marginTop="6dp"
+                    android:background="@drawable/bg_input_field"
+                    android:hint="Enter your full name"
+                    android:inputType="textPersonName|textCapWords"
+                    android:maxLength="100"
+                    android:paddingHorizontal="14dp"
+                    android:singleLine="true"
+                    android:textColor="@color/ecosmart_primary_text"
+                    android:textColorHint="@color/ecosmart_secondary_text"
+                    android:textSize="15sp" />
+
+                <!-- Mobile Number -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="Mobile Number"
+                    android:textColor="@color/ecosmart_primary_text"
+                    android:textSize="13sp" />
+
+                <EditText
+                    android:id="@+id/etMobile"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:layout_marginTop="6dp"
+                    android:background="@drawable/bg_input_field"
+                    android:hint="Enter 10-digit mobile number"
+                    android:inputType="phone"
+                    android:maxLength="10"
+                    android:paddingHorizontal="14dp"
+                    android:singleLine="true"
+                    android:textColor="@color/ecosmart_primary_text"
+                    android:textColorHint="@color/ecosmart_secondary_text"
+                    android:textSize="15sp" />
+
+                <!-- Email Address -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="Email Address"
+                    android:textColor="@color/ecosmart_primary_text"
+                    android:textSize="13sp" />
+
+                <EditText
+                    android:id="@+id/etEmail"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:layout_marginTop="6dp"
+                    android:background="@drawable/bg_input_field"
+                    android:hint="Enter your email address"
+                    android:inputType="textEmailAddress"
+                    android:maxLength="150"
+                    android:paddingHorizontal="14dp"
+                    android:singleLine="true"
+                    android:textColor="@color/ecosmart_primary_text"
+                    android:textColorHint="@color/ecosmart_secondary_text"
+                    android:textSize="15sp" />
+
+                <!-- State -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="State"
+                    android:textColor="@color/ecosmart_primary_text"
+                    android:textSize="13sp" />
+
+                <EditText
+                    android:id="@+id/etState"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:layout_marginTop="6dp"
+                    android:background="@drawable/bg_input_field"
+                    android:hint="Enter your state"
+                    android:inputType="textCapWords"
+                    android:maxLength="100"
+                    android:paddingHorizontal="14dp"
+                    android:singleLine="true"
+                    android:textColor="@color/ecosmart_primary_text"
+                    android:textColorHint="@color/ecosmart_secondary_text"
+                    android:textSize="15sp" />
+
+                <!-- City -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="City"
+                    android:textColor="@color/ecosmart_primary_text"
+                    android:textSize="13sp" />
+
+                <EditText
+                    android:id="@+id/etCity"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:layout_marginTop="6dp"
+                    android:background="@drawable/bg_input_field"
+                    android:hint="Enter your city"
+                    android:inputType="textCapWords"
+                    android:maxLength="100"
+                    android:paddingHorizontal="14dp"
+                    android:singleLine="true"
+                    android:textColor="@color/ecosmart_primary_text"
+                    android:textColorHint="@color/ecosmart_secondary_text"
+                    android:textSize="15sp" />
+
+                <!-- Full Address -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="Full Address"
+                    android:textColor="@color/ecosmart_primary_text"
+                    android:textSize="13sp" />
+
+                <EditText
+                    android:id="@+id/etAddress"
+                    android:layout_width="match_parent"
+                    android:layout_height="110dp"
+                    android:layout_marginTop="6dp"
+                    android:background="@drawable/bg_input_field"
+                    android:gravity="top|start"
+                    android:hint="Enter your complete address"
+                    android:inputType="textPostalAddress|textMultiLine|textCapSentences"
+                    android:maxLength="500"
+                    android:padding="14dp"
+                    android:textColor="@color/ecosmart_primary_text"
+                    android:textColorHint="@color/ecosmart_secondary_text"
+                    android:textSize="15sp" />
+
+            </LinearLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Update Button -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSaveProfile"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:background="@drawable/bg_login_button"
+            android:fontFamily="sans-serif-bold"
+            android:letterSpacing="0.02"
+            android:text="Update Profile"
+            android:textAllCaps="false"
+            android:textColor="@color/ecosmart_white"
+            android:textSize="16sp"
+            app:backgroundTint="@null"
+            app:cornerRadius="15dp"
+            app:elevation="3dp" />
+
+        <!-- Footer -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:gravity="center"
+            android:text="EcoSmart • Smart Waste. Clean Future."
+            android:textColor="@color/ecosmart_secondary_text"
+            android:textSize="12sp" />
+
+    </LinearLayout>
+
+</androidx.core.widget.NestedScrollView>

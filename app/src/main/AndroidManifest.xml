@@ -6,7 +6,7 @@
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" /> <!-- Notifications - Android 13+ -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" /> <!-- Camera - AI vehicle diagnosis / vehicle photos -->
-    <uses-permission android:name="android.permission.CAMERA" /> <!-- Gallery / Photos -->
+    <uses-permission android:name="android.permission.CAMERA" />
     <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" /> <!-- Microphone - voice input / calling -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" /> <!-- Phone calls -->
     <uses-permission android:name="android.permission.CALL_PHONE" /> <!-- Background location - ONLY if mechanic tracking must continue in background -->
@@ -60,6 +60,18 @@
             android:name=".User.ProfileFargment.UpdateUserProfileActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+
+        </provider>
     </application>
 
 </manifest>

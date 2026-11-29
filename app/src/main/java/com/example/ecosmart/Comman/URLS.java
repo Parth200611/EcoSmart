@@ -18,6 +18,7 @@ public class URLS {
     public static final String get_staff="http://10.148.8.3:80/EcoSmartApi/"+"get_staff.php";
     public static final String get_service="http://10.148.8.3:80/EcoSmartApi/"+"get_service.php";
     public static final String update_status="http://10.148.8.3:80/EcoSmartApi/"+"update_status.php";
+    public static final String get_coom="http://10.148.8.3:80/EcoSmartApi/"+"get_coom.php";
     public static final String analyze_waste =
             "https://ai-waste-railway-production.up.railway.app/predict";
 }

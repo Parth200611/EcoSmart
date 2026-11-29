@@ -11,17 +11,39 @@
 
     <!-- Header Section -->
 
-    <TextView
-        android:id="@+id/tvUserTitle"
+    <LinearLayout
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:text="Manage Users"
-        android:textColor="@color/dark_green"
-        android:textSize="25sp"
-        android:textStyle="bold"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
         app:layout_constraintTop_toTopOf="parent"
+        android:id="@+id/lllaypu"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <TextView
+            android:id="@+id/tvUserTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Manage Users"
+            android:textColor="@color/dark_green"
+            android:textSize="25sp"
+            android:textStyle="bold" />
+
+        <ImageView
+            android:id="@+id/ivLogout"
+            android:layout_width="42dp"
+            android:layout_height="42dp"
+            android:padding="9dp"
+            android:src="@drawable/baseline_logout_24"
+            android:contentDescription="Logout"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:clickable="true"
+            android:focusable="true"
+ />
+
+    </LinearLayout>
 
     <TextView
         android:id="@+id/tvUserSubtitle"
@@ -31,7 +53,7 @@
         android:text="View and manage all registered EcoSmart users."
         android:textColor="@color/text_green"
         android:textSize="14sp"
-        app:layout_constraintTop_toBottomOf="@id/tvUserTitle"
+        app:layout_constraintTop_toBottomOf="@id/lllaypu"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 

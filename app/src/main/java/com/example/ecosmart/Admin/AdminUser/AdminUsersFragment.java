@@ -1,10 +1,15 @@
 
 package com.example.ecosmart.Admin.AdminUser;
 
+import static android.content.Context.MODE_PRIVATE;
+
+import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -22,6 +27,7 @@ import com.android.volley.toolbox.Volley;
 import com.example.ecosmart.Admin.AddStaff.AdminUserAdapter;
 
 import com.example.ecosmart.Admin.AddStaff.AdminUserModel;
+import com.example.ecosmart.Admin.AdminDashboardActivity;
 import com.example.ecosmart.Comman.URLS;
 import com.example.ecosmart.R;
 
@@ -40,6 +46,7 @@ public class AdminUsersFragment extends Fragment {
 
     private ArrayList<AdminUserModel> userList;
     private AdminUserAdapter adapter;
+    private ImageView ivLogout;
 
     public AdminUsersFragment() {
         // Required empty public constructor
@@ -67,6 +74,14 @@ public class AdminUsersFragment extends Fragment {
         tvTotalUsers = view.findViewById(R.id.tvTotalUsers);
         tvNoUsers = view.findViewById(R.id.tvNoUsers);
         progressUsers = view.findViewById(R.id.progressUsers);
+        ivLogout = view.findViewById(R.id.ivLogout);
+
+        ivLogout.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                logoutAdmin();
+            }
+        });
 
         userList = new ArrayList<>();
 
@@ -77,6 +92,44 @@ public class AdminUsersFragment extends Fragment {
         rvUsers.setAdapter(adapter);
 
         loadAllUsers();
+    }
+
+    private void logoutAdmin() {
+
+        new androidx.appcompat.app.AlertDialog.Builder(getContext())
+                .setTitle("Logout")
+                .setMessage("Are you sure you want to logout from Admin Panel?")
+                .setIcon(android.R.drawable.ic_lock_power_off)
+                .setPositiveButton("Logout", (dialog, which) -> {
+
+                    // Clear admin session
+                    SharedPreferences preferences =
+                            requireContext().getSharedPreferences("EcoSmartPrefs", MODE_PRIVATE);
+
+                    preferences.edit().clear().apply();
+
+                    // Navigate to LoginActivity
+                    Intent intent = new Intent(
+                            getContext(),
+                            com.example.ecosmart.User.LoginActivity.class
+                    );
+
+                    intent.setFlags(
+                            Intent.FLAG_ACTIVITY_NEW_TASK |
+                                    Intent.FLAG_ACTIVITY_CLEAR_TASK
+                    );
+
+                    startActivity(intent);
+
+
+                    Toast.makeText(
+                            getContext(),
+                            "Admin logged out successfully",
+                            Toast.LENGTH_SHORT
+                    ).show();
+                })
+                .setNegativeButton("Cancel", null)
+                .show();
     }
 
     private void loadAllUsers() {

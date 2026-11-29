@@ -99,6 +99,8 @@ public class LoginActivity extends AppCompatActivity {
     }
 
 
+
+
     // Initialize XML views
     private void initializeViews() {
 
